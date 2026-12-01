@@ -1,0 +1,32 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.overlayTxt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: .8;
+  
+  width: 70vw;
+  height: auto;
+  
+  z-index: 10;
+  pointer-events: none;
+}
+
+input,
+button {
+  position: fixed;
+  z-index: 100;
+}
