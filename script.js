@@ -6,9 +6,9 @@ let r,g,b
 function setup() {
   createCanvas(windowWidth, windowHeight);
 
-  r = color(162, 95, 101);
-  g = color(155, 193, 147);  // g
-  b = color(143, 178, 200); // b  
+  r = color(162, 95, 101,200);
+  g = color(155, 193, 147, 200);  // g
+  b = color(143, 178, 200,200); // b  
 
   inputBox = createInput('');
 
@@ -75,7 +75,7 @@ class EmotionStrip {
     fill(this.col);
     noStroke();
     rect(0, 0, this.w, this.h, 2);
-    fill(250, 247, 244);
+    fill(250, 247, 244, 170);
     textFont('Georgia');
     textSize(14);
     textAlign(LEFT, CENTER);
