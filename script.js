@@ -63,7 +63,7 @@ class EmotionStrip {
   constructor(txt) {
     this.txt = txt;
     this.col = random([r, g, b]);
-    this.fontSize = 14;
+    this.fontSize = 20;
     this.padX = 28;
     this.maxW = min(width * 0.75, 560);
 

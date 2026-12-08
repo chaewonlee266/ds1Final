@@ -35,10 +35,9 @@ input {
   background: rgba(250, 247, 244, 0.78);
   border: 1px solid rgb(62, 57, 57);
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: 18px;
   color: rgb(62, 57, 57);
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 input::placeholder {
   color: rgb(62, 57, 57);
@@ -47,7 +46,7 @@ button {
   background: rgb(250, 247, 244, 0.85);
   border: 1px solid rgb(62, 57, 57);
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: 18px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgb(62, 57, 57);
