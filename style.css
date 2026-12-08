@@ -30,3 +30,33 @@ button {
   position: fixed;
   z-index: 100;
 }
+
+input {
+  background: rgba(250, 247, 244, 0.78);
+  border: 1px solid rgb(62, 57, 57);
+  padding: 8px 16px;
+  font-size: 14px;
+  color: rgb(62, 57, 57);
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+input::placeholder {
+  color: rgb(62, 57, 57);
+}
+button {
+  background: rgb(250, 247, 244, 0.85);
+  border: 1px solid rgb(62, 57, 57);
+  padding: 8px 16px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(62, 57, 57);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+button:hover,
+button:focus-visible {
+  background: rgb(62, 57, 57);
+  color: rgb(250, 247, 244);
+  outline: none;
+}
