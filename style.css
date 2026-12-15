@@ -2,6 +2,7 @@ body {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 canvas {
@@ -16,46 +17,156 @@ canvas {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  opacity: .8;
-  
+  opacity: 0.8;
+
   width: 70vw;
   height: auto;
-  
+
   z-index: 10;
   pointer-events: none;
 }
 
-input,
-button {
+.controls {
   position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-input {
+.controls input,
+.controls button,
+.controls .info-btn {
+  position: static;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  font-size: 18px;
+  color: rgb(62, 57, 57);
+}
+
+.controls input {
+  width: 320px;
   background: rgba(250, 247, 244, 0.78);
   border: 1px solid rgb(62, 57, 57);
   padding: 8px 16px;
-  font-size: 18px;
-  color: rgb(62, 57, 57);
   outline: none;
 }
-input::placeholder {
+
+.controls input::placeholder {
   color: rgb(62, 57, 57);
 }
-button {
-  background: rgb(250, 247, 244, 0.85);
+
+.controls button {
+  background: rgba(250, 247, 244, 0.85);
   border: 1px solid rgb(62, 57, 57);
   padding: 8px 16px;
-  font-size: 18px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgb(62, 57, 57);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-button:hover,
-button:focus-visible {
+
+.controls .info-btn {
+  width: 47px;
+  height: 47px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+  flex: none;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
   background: rgb(62, 57, 57);
   color: rgb(250, 247, 244);
   outline: none;
 }
+
+.info-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: rgba(62, 57, 57, 0.35);
+  padding: 24px;
+}
+
+.info-backdrop[hidden] {
+  display: none;
+}
+
+.info-panel {
+  position: relative;
+  width: min(520px, 92vw);
+  max-height: 80vh;
+  overflow-y: auto;
+  background: rgb(250, 247, 244);
+  border: none;
+  padding: 28px 32px;
+  color: rgb(62, 57, 57);
+}
+
+.info-panel h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.info-panel p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.info-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  font-size: 24px;
+  line-height: 1;
+  color: rgb(62, 57, 57);
+  cursor: pointer;
+}
+
+.color-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls .color-chip {
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  letter-spacing: 0;
+  opacity: 0.65;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.controls .color-chip[data-key="r"] { background: rgb(162, 95, 101); }
+.controls .color-chip[data-key="g"] { background: rgb(155, 193, 147); }
+.controls .color-chip[data-key="b"] { background: rgb(143, 178, 200); }
+
+.controls .color-chip.is-selected {
+  opacity: 1;
+  border-color: rgb(62, 57, 57);
+}
+
+.controls .color-chip:hover,
+.controls .color-chip:focus-visible {
+  background: inherit;
+  color: inherit;
+  opacity: 1;
+}
+

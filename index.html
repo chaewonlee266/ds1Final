@@ -8,7 +8,33 @@
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
 </head>
 <body>
-    <script src="script.js"></script>
     <img src="dsOverlayTxt.png" alt="okNotToBeOk" class="overlayTxt">
+
+    <div id="controls" class="controls">
+        <button id="infoBtn" class="info-btn" type="button" aria-haspopup="dialog" aria-controls="infoModal">?</button>
+    
+    <div class="color-picker" role="group" aria-label="Emotion color">
+    <button type="button" class="color-chip is-selected" data-key="r" title="Anger &amp; Disgust" aria-label="Red: Anger and Disgust" aria-pressed="true"></button>
+    <button type="button" class="color-chip" data-key="g" title="Embarrassment &amp; Guilt" aria-label="Green: Embarrassment and Guilt" aria-pressed="false"></button>
+    <button type="button" class="color-chip" data-key="b" title="Sadness &amp; Distress" aria-label="Blue: Sadness and Distress" aria-pressed="false"></button>
+    </div>
+    
+    </div>
+
+    <div id="infoModal" class="info-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+        <div class="info-panel">
+            <button id="closeInfoBtn" class="info-close" type="button" aria-label="Close">×</button>
+            <h2 id="infoTitle">ABOUT</h2>
+            <p>
+  No feeling is something to be fixed or avoided, but a state to be noticed. Emotions like embarrassment, anger, and sadness are part of how we connect, protect boundaries, and live alongside one another. This is a communal archive for the emotional weights we often rush past.
+</p>
+<p>
+  Type how you are feeling today and what made you feel that way. Take a moment to leave a line, or simply sit with what is already here. All inputs are anonymous and not stored or shared beyond this session.
+</p>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
