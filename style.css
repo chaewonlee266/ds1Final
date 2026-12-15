@@ -13,33 +13,33 @@ canvas {
 }
 
 .overlayTxt {
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   opacity: 0.8;
-
   width: 70vw;
   height: auto;
-
   z-index: 10;
   pointer-events: none;
 }
 
 .controls {
   position: fixed;
-  bottom: 70px;
   left: 50%;
+  bottom: 24px;
   transform: translateX(-50%);
-  z-index: 100;
+  z-index: 25;
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 8px 14px;
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(6px);
 }
 
 .controls input,
-.controls button,
-.controls .info-btn {
+.controls button {
   position: static;
   box-sizing: border-box;
   height: 44px;
@@ -50,18 +50,18 @@ canvas {
 
 .controls input {
   width: 320px;
-  background: rgba(250, 247, 244, 0.78);
+  background: rgba(250, 247, 244, 0.9);
   border: 1px solid rgb(62, 57, 57);
   padding: 8px 16px;
   outline: none;
 }
 
 .controls input::placeholder {
-  color: rgb(62, 57, 57);
+  color: rgba(62, 57, 57, 0.72);
 }
 
 .controls button {
-  background: rgba(250, 247, 244, 0.85);
+  background: rgba(250, 247, 244, 0.9);
   border: 1px solid rgb(62, 57, 57);
   padding: 8px 16px;
   letter-spacing: 0.14em;
@@ -71,9 +71,9 @@ canvas {
 }
 
 .controls .info-btn {
-  width: 47px;
-  height: 47px;
-  padding: 0;
+  width: 44px;
+  height: 44px;
+  padding: 8px 16px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -82,11 +82,45 @@ canvas {
   flex: none;
 }
 
-.controls button:hover,
-.controls button:focus-visible {
+.controls > button:hover,
+.controls > button:focus-visible {
   background: rgb(62, 57, 57);
   color: rgb(250, 247, 244);
   outline: none;
+}
+
+.color-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.controls .color-chip {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(62, 57, 57, 0.35);
+  letter-spacing: 0;
+  flex: none;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.controls .color-chip[data-key="r"] { background: rgb(162, 95, 101); }
+.controls .color-chip[data-key="g"] { background: rgb(155, 193, 147); }
+.controls .color-chip[data-key="b"] { background: rgb(143, 178, 200); }
+
+.controls .color-chip:hover,
+.controls .color-chip:focus-visible {
+  opacity: 1;
+  transform: scale(1.06);
+  outline: none;
+}
+
+.controls .color-chip.is-selected {
+  opacity: 1;
+  border: 1.5px solid rgb(62, 57, 57);
+  box-shadow: 0 0 0 2px rgb(250, 249, 246), 0 0 0 3.5px rgb(62, 57, 57);
 }
 
 .info-backdrop {
@@ -138,35 +172,3 @@ canvas {
   color: rgb(62, 57, 57);
   cursor: pointer;
 }
-
-.color-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.controls .color-chip {
-  width: 40px;
-  height: 44px;
-  padding: 0;
-  letter-spacing: 0;
-  opacity: 0.65;
-  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
-}
-
-.controls .color-chip[data-key="r"] { background: rgb(162, 95, 101); }
-.controls .color-chip[data-key="g"] { background: rgb(155, 193, 147); }
-.controls .color-chip[data-key="b"] { background: rgb(143, 178, 200); }
-
-.controls .color-chip.is-selected {
-  opacity: 1;
-  border-color: rgb(62, 57, 57);
-}
-
-.controls .color-chip:hover,
-.controls .color-chip:focus-visible {
-  background: inherit;
-  color: inherit;
-  opacity: 1;
-}
-
